@@ -1,6 +1,7 @@
 <script>
-import Transition from "$lib/Transition.svelte";
+import Transition from "#lib/Transition.svelte";
 import { blur } from "svelte/transition";
+import { onMount } from "svelte";
 
 //COLOR SETTINGS FOR FLASHING HEADLINE
 let colors = [
@@ -17,9 +18,12 @@ function randomColor() {
 	return colors[Math.floor(Math.random() * colors.length)]
 }
 
-setInterval(() => {
-	flashing = randomColor();
-}, 3000);
+onMount(() => {
+	const interval = setInterval(() => {
+		flashing = randomColor();
+	}, 3000);
+	return () => clearInterval(interval);
+});
 
 //SETTINGS FOR ABOUT RADIO SELECTIONS
 let selected = 'code';

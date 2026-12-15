@@ -1,7 +1,9 @@
 <script>
-	import Nav from '$lib/Nav.svelte';
-	import Footer from '$lib/Footer.svelte';
-	import "../app.css"
+	import Nav from '#lib/Nav.svelte';
+	import Footer from '#lib/Footer.svelte';
+	import '../app.css';
+
+	let { children } = $props();
 </script>
 
 <style>
@@ -34,7 +36,7 @@
 <Nav />
 
 <main>
-	<slot></slot>
+	{@render children()}
 </main>
 
 <Footer />

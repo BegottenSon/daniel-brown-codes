@@ -1,5 +1,5 @@
 <script>
-    import { Checkout, Analysis } from "$lib/REI-Calc/calc-store";
+    import { Checkout, Analysis } from "#lib/REI-Calc/calc-store.js";
     import { onMount } from "svelte";
 
     let newKey;

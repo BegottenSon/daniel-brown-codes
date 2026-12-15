@@ -1,10 +1,11 @@
 {
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"baseUrl": ".",
-		"paths": {
-			"$lib": ["src/lib"],
-			"$lib/*": ["src/lib/*"],
-		}
+		"allowJs": true,
+		"checkJs": false,
+		"module": "esnext",
+		"moduleResolution": "bundler"
 	},
-	"include": ["src/**/*.d.ts", "src/**/*.js", "src/**/*.svelte"]
+	"include": ["src", "*"],
+	"exclude": ["node_modules", "build", ".svelte-kit"]
 }

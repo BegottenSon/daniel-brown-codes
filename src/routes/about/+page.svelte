@@ -1,5 +1,5 @@
 <script>
-	import Transition from "$lib/Transition.svelte"
+	import Transition from "#lib/Transition.svelte"
 </script>
 
 

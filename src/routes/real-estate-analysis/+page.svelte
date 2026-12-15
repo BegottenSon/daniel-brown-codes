@@ -1,8 +1,8 @@
 <script>
-    import { Analysis, Checkout } from "$lib/REI-Calc/calc-store";
-    import ExpensesAnalysis from "$lib/REI-Calc/Expenses-Analysis.svelte";    
-    import Returns from "$lib/REI-Calc/Returns.svelte";
-    import SaveProperty from "$lib/REI-Calc/Save-Property.svelte";
+    import { Analysis, Checkout } from "#lib/REI-Calc/calc-store.js";
+    import ExpensesAnalysis from "#lib/REI-Calc/Expenses-Analysis.svelte";    
+    import Returns from "#lib/REI-Calc/Returns.svelte";
+    import SaveProperty from "#lib/REI-Calc/Save-Property.svelte";
 
     //INSTANCES FOR SUBSCRIBING TO ANALYSIS
     let total_income = Checkout.add(Analysis.income);

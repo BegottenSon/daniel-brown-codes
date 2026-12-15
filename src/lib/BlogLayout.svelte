@@ -1,48 +1,46 @@
 <script>
-    export let title;
-    export let picture;
-    export let tags;
+	let { title, picture, tags = [], children } = $props();
 </script>
 <article class="blog-Post">
-    <h1>{title}</h1>
+	<h1>{title}</h1>
 	<div>
 		{@html picture}
 	</div>
-    <slot></slot>
-    <aside>
-        {#each tags as tag}
-            <h3>{tag}</h3>
-        {/each}
-    </aside>
+	{@render children?.()}
+	<aside>
+		{#each tags as tag}
+			<h3>{tag}</h3>
+		{/each}
+	</aside>
 </article>
 
 <style>
-    div {
-        width: 500px;
-        justify-self: center;
-    }
+	div {
+		width: 500px;
+		justify-self: center;
+	}
 
-    aside {
-        display: flex;
-        gap: 1em;
-        place-self: end;
-        margin-block: 1em;
-    }
-	
-    h3 {
-        background-color: var(--dark-blue);
-        border-radius: 8px;
-        padding: 0.4em;
-        font-size: smaller;
-    }
+	aside {
+		display: flex;
+		gap: 1em;
+		place-self: end;
+		margin-block: 1em;
+	}
 
-    article {
-        display: grid;
-        place-items: center;
-        padding: 1em;
-        font-size: 1.2em;
-        max-width: 56ch;
-    }
+	h3 {
+		background-color: var(--dark-blue);
+		border-radius: 8px;
+		padding: 0.4em;
+		font-size: smaller;
+	}
+
+	article {
+		display: grid;
+		place-items: center;
+		padding: 1em;
+		font-size: 1.2em;
+		max-width: 56ch;
+	}
 
 	h1 {
 		color: var(--blue);
@@ -62,14 +60,15 @@
 
 	.blog-Post :global(pre) {
 		background-color: hsl(350, 58%, 23%);
-		box-shadow: inset 1px 1px 5px rgba(0,0,0,0.05);
+		box-shadow: inset 1px 1px 5px rgba(0, 0, 0, 0.05);
 		justify-self: center;
 		padding: 0.5em;
 		overflow-x: scroll;
 		width: 50vw;
 	}
 
-	.blog-Post :global(pre), .blog-Post :global(code) {
+	.blog-Post :global(pre),
+	.blog-Post :global(code) {
 		color: var(--soft-white);
 		padding: 0;
 	}

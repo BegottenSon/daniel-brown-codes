@@ -1,5 +1,4 @@
 <script>
-    import { afterUpdate } from 'svelte';
     // import { drawAudio } from "./drawaudio";
     // afterUpdate(()=> {
     //     let wavesurfer = WaveSurfer.create({
