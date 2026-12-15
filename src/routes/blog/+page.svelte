@@ -1,38 +1,10 @@
-<script context="module">
-    import { allPosts } from '$lib/blog-utility';
-    let blogs = [];
-    
-    //LOAD BLOG POSTS GLOB FILES INTO BLOGS
-    for(let path in allPosts) {
-        blogs.push(allPosts[path]().then(({metadata}) => {
-            const post = metadata
-            return { post };
-        })
-        )
-    } ;
-
-    //EXPORT BLOGS INTO POSTS
-    export const load = async() => {
-        const loadBlogs = await Promise.all(blogs);
-        let posts = [];
-        for( let file in loadBlogs){
-            posts.push(loadBlogs[file].post)
-        }
-        return {
-            props: {
-                posts
-            }
-        }
-    };
-</script>
-
 <script>
-    import Transition from "$lib/Transition.svelte"
+    import Transition from "#lib/Transition.svelte"
 	import { flip } from "svelte/animate"
-    export let posts;
+    export let data;
 
     // SORT POSTS BY DATE
-    const orderedPosts = posts.slice().sort((post1, post2) => {
+    const orderedPosts = data.posts.slice().sort((post1, post2) => {
         return new Date(post2.date) - new Date(post1.date);
     });
 
@@ -42,7 +14,7 @@
 
     // FILTERING POST BY TAG
 	function filterPosts(e) {
-		blog = posts.filter(post => post.tags.includes(e.target.textContent));
+		blog = data.posts.filter(post => post.tags.includes(e.target.textContent));
 		hide = false;
 	}
 
@@ -56,8 +28,8 @@
 	<title>My Thoughts</title>
 </svelte:head>
 <div class="hidden">
-	{#each posts as post}
-		<a href='blog/{post.slug}'>links</a>
+	{#each data.posts as post}
+		<a href="blog/posts/{post.slug}">links</a>
 	{/each}
 </div>
 

@@ -1,5 +1,5 @@
 <script>
-    import { Analysis, Checkout } from "$lib/REI-Calc/calc-store";
+    import { Analysis, Checkout } from "#lib/REI-Calc/calc-store.js";
 
     //UNSUBSCRIBES FOR FORMULAS
     let total_expenses = Checkout.add(Analysis.fixed_expenses) + Checkout.percentageSum(Analysis.varible_expenses);

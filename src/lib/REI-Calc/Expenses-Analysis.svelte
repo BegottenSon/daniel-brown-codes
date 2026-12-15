@@ -1,5 +1,5 @@
 <script>
-    import { Analysis, Checkout } from "$lib/REI-Calc/calc-store";
+    import { Analysis, Checkout } from "#lib/REI-Calc/calc-store.js";
    
     //PERCENTAGES UNSUBSCRIBES
     let management = Checkout.percent(Analysis.varible_expenses.management);

@@ -1,5 +1,5 @@
 <script>
-    import { Analysis, propertyTax } from "$lib/REI-Calc/calc-store";
+    import { Analysis, propertyTax } from "#lib/REI-Calc/calc-store.js";
     import { onMount } from "svelte";
     import { goto } from "$app/navigation";
 

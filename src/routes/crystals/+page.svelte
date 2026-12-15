@@ -1,6 +1,6 @@
 <script>
-	import DropDownMenu from "$lib/crystalsPage/DropDownMenu.svelte"
-	import SearchBox from "$lib/crystalsPage/SearchBox.svelte"
+	import DropDownMenu from "#lib/crystalsPage/DropDownMenu.svelte"
+	import SearchBox from "#lib/crystalsPage/SearchBox.svelte"
 	import crystals from "./crystals.js"
 	import { flip } from "svelte/animate"
 

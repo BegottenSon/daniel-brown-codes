@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	let homePath = "M19.734107 13.23296s8.797204-7.946133 13.452387-12.150069c1.598251-1.443988 4.028685-1.443988 5.626936 0C43.468613 5.286827 52.265817 13.23296 52.265817 13.23296S62.68331 23.987314 66.844221 28.282549c.287538.295933.369392.734587.208832 1.114473-.161609.379887-.53415.626498-.945518.626498h-4.061217c-.30223 3.582686-.860516 11.236033-.860516 18.88938 0 10.4941 1.04941 23.08702 1.04941 23.08702H49.031535V57.832885c0-1.448186-1.175339-2.623525-2.623525-2.623525h-5.24705c-1.448185 0-2.623525 1.17534-2.623525 2.623525V71.99992H9.764712s1.04941-12.59292 1.04941-23.08702c0-7.653347-.558286-15.306694-.860516-18.88938H5.892389c-.411369 0-.78391-.246611-.945518-.626498-.16056-.379886-.078706-.81854.208832-1.114473 4.16091-4.295235 14.578404-15.049589 14.578404-15.049589Z"
 	let musicPath = "M18.164 21.985C19.11 38.572 22 64 22 64c0 4.415-4.481 8-10 8S2 68.415 2 64s4.481-8 10-8c.685 0 1.354.055 2 .16 0 0-4-41.16-4-46.16V4c0-1.061.421-2.078 1.172-2.828C11.922.421 12.939 0 14 0h48c1.061 0 2.078.421 2.828 1.172C65.579 1.922 66 2.939 66 4v6c0 10.022 4 54 4 54 0 4.415-4.481 8-10 8s-10-3.585-10-8 4.481-8 10-8c.685 0 1.354.055 2 .16l-2.963-34.189c-7.823.017-30.771.048-40.873.014Zm40.248-7.233L58 10c-.347-4.005-39.59-4.103-40 0-.113 1.125-.149 2.68-.125 4.556 9.177-.922 31.45-.859 40.537.196Z"
@@ -10,28 +10,28 @@
 <nav>
 	<ul>
 		<li>
-			<svg class:activeIcon={$page.path === '/'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+			<svg class:activeIcon={page.url.pathname === '/'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
 				<path d={homePath} />
 			</svg>
-			<a class:active={$page.path === '/'} href="/" id="home">home</a>
+			<a class:active={page.url.pathname === '/'} href="/" id="home">home</a>
 		</li>
 		<li>
-			<svg class:activeIcon={$page.path === '/blog'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+			<svg class:activeIcon={page.url.pathname === '/blog'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
 				<path d={thoughtsPath} />
 			</svg>
-			<a class:active={$page.path === '/blog'} href="/blog" id="thoughts">my thoughts</a>
+			<a class:active={page.url.pathname === '/blog'} href="/blog" id="thoughts">my thoughts</a>
 		</li>
 		<li>
-			<svg class:activeIcon={$page.path === '/my-music'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+			<svg class:activeIcon={page.url.pathname === '/my-music'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
 				<path d={musicPath} />
 			</svg>
-			<a class:active={$page.path === '/my-music'} href="/my-music" id="music">my music</a>
+			<a class:active={page.url.pathname === '/my-music'} href="/my-music" id="music">my music</a>
 		</li>
 		<li>
-			<svg id="code" class:activeIcon={$page.path === '/my-code'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+			<svg id="code" class:activeIcon={page.url.pathname === '/my-code'} viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
 				<path  d={codePathA} />
 			</svg>
-			<a class:active={$page.path === '/my-code'} href="/my-code" id="code">my code</a>
+			<a class:active={page.url.pathname === '/my-code'} href="/my-code" id="code">my code</a>
 		</li>
 	</ul>
 </nav>
